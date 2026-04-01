@@ -1,0 +1,430 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>BOULEMA Student Accommodation</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+
+<style>
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:Poppins;
+}
+
+body{
+background:white;
+color:#333;
+overflow-x:hidden;
+}
+
+/* 3D canvas */
+
+#bg{
+position:fixed;
+top:0;
+left:0;
+z-index:-1;
+}
+
+/* HEADER */
+
+header{
+position:fixed;
+top:0;
+width:100%;
+display:flex;
+justify-content:space-between;
+align-items:center;
+padding:15px 30px;
+background:white;
+box-shadow:0 4px 20px rgba(0,0,0,0.08);
+z-index:1000;
+}
+
+.logo img{
+height:50px;
+}
+
+/* MENU BUTTON */
+
+.menu-btn{
+font-size:28px;
+cursor:pointer;
+color:#3b6fd8;
+}
+
+/* SIDE MENU */
+
+.menu{
+position:fixed;
+right:-240px;
+top:80px;
+width:220px;
+background:white;
+border-radius:10px;
+box-shadow:0 10px 30px rgba(0,0,0,0.2);
+transition:0.4s;
+}
+
+.menu a{
+display:block;
+padding:15px;
+text-decoration:none;
+color:#333;
+border-bottom:1px solid #eee;
+}
+
+.menu a:hover{
+background:cornflowerblue;
+color:white;
+}
+
+.menu.active{
+right:20px;
+}
+
+/* SECTIONS */
+
+section{
+min-height:100vh;
+padding:120px 40px;
+display:none;
+}
+
+section.active{
+display:block;
+}
+
+/* HERO */
+
+.hero{
+text-align:center;
+max-width:800px;
+margin:auto;
+}
+
+.hero h1{
+font-size:55px;
+color:#3b6fd8;
+}
+
+.hero p{
+margin-top:20px;
+font-size:20px;
+}
+
+/* 3D CARDS */
+
+.cards{
+display:flex;
+flex-wrap:wrap;
+justify-content:center;
+gap:30px;
+margin-top:50px;
+}
+
+.card{
+width:280px;
+background:white;
+border-radius:18px;
+overflow:hidden;
+box-shadow:0 10px 35px rgba(0,0,0,0.15);
+transform-style:preserve-3d;
+transition:0.4s;
+}
+
+.card:hover{
+transform:rotateY(10deg) rotateX(10deg) scale(1.05);
+}
+
+.card img{
+width:100%;
+height:180px;
+object-fit:cover;
+}
+
+.card h3{
+padding:15px;
+color:#3b6fd8;
+}
+
+.card p{
+padding:0 15px 20px 15px;
+}
+
+/* FORM */
+
+form{
+max-width:500px;
+margin:auto;
+display:flex;
+flex-direction:column;
+gap:15px;
+margin-top:40px;
+}
+
+input,textarea{
+padding:12px;
+border-radius:8px;
+border:1px solid #ccc;
+}
+
+button{
+background:cornflowerblue;
+color:white;
+border:none;
+padding:12px;
+border-radius:8px;
+cursor:pointer;
+}
+
+button:hover{
+background:#3b6fd8;
+}
+
+/* WHATSAPP BUTTON */
+
+.whatsapp{
+position:fixed;
+bottom:25px;
+right:25px;
+background:#25D366;
+width:60px;
+height:60px;
+border-radius:50%;
+display:flex;
+align-items:center;
+justify-content:center;
+font-size:28px;
+color:white;
+text-decoration:none;
+box-shadow:0 6px 20px rgba(0,0,0,0.3);
+}
+
+footer{
+text-align:center;
+padding:30px;
+margin-top:40px;
+color:#666;
+}
+
+</style>
+</head>
+
+<body>
+
+<canvas id="bg"></canvas>
+
+<header>
+
+<div class="logo">
+<img src="images/logo.png">
+</div>
+
+<div class="menu-btn" onclick="toggleMenu()">☰</div>
+
+</header>
+
+<div class="menu" id="menu">
+
+<a onclick="showPage('home')">Home</a>
+<a onclick="showPage('rooms')">Rooms</a>
+<a onclick="showPage('enquiry')">Enquiries</a>
+<a onclick="showPage('about')">About</a>
+
+</div>
+
+<!-- HOME -->
+
+<section id="home" class="active">
+
+<div class="hero">
+
+<h1>Welcome to BOULEMA Student Accommodation</h1>
+
+<p>
+NSFAS Accredited Accommodation for CUT Welkom Campus Students  
+Unlimited High-Speed WiFi
+</p>
+
+</div>
+
+<div class="cards">
+
+<div class="card">
+<img src="images/3864.jpg">
+<h3>Modern Rooms</h3>
+<p>Comfortable and modern student living.</p>
+</div>
+
+<div class="card">
+<img src="images/3865.jpg">
+<h3>Sharing Rooms</h3>
+<p>Affordable student accommodation for shared living.</p>
+</div>
+
+<div class="card">
+<img src="images/3866.jpg">
+<h3>Safe Environment</h3>
+<p>Secure student residence near campus.</p>
+</div>
+
+</div>
+
+</section>
+
+<!-- ROOMS -->
+
+<section id="rooms">
+
+<h1 style="text-align:center;color:#3b6fd8;">Our Rooms</h1>
+
+<div class="cards">
+
+<div class="card">
+<img src="https://images.unsplash.com/photo-1595526114035-0d45ed16cfbf">
+<h3>Single Room</h3>
+<p>Private comfortable room.</p>
+</div>
+
+<div class="card">
+<img src="https://images.unsplash.com/photo-1505692794403-35d8f1c2d9c4">
+<h3>Shared Room</h3>
+<p>Affordable student accommodation.</p>
+</div>
+
+</div>
+
+</section>
+
+<!-- ENQUIRY -->
+
+<section id="enquiry">
+
+<h1 style="text-align:center;color:#3b6fd8;">Accommodation Enquiry</h1>
+
+<form action="https://formsubmit.co/tshifhiwajunior4@gmail.com" method="POST">
+
+<input type="text" name="Name" placeholder="Name" required>
+
+<input type="text" name="Surname" placeholder="Surname" required>
+
+<textarea name="Message" placeholder="Your enquiry..." required></textarea>
+
+<button type="submit">Send Enquiry</button>
+
+</form>
+
+</section>
+
+<!-- ABOUT -->
+
+<section id="about">
+
+<div class="hero">
+
+<h1>About BOULEMA</h1>
+
+<p>
+
+Address:  
+33 Barnato Street  
+Ritzpark  
+Welkom  
+Free State  
+
+NSFAS Accredited Student Accommodation  
+Unlimited WiFi for all residents.
+
+</p>
+
+</div>
+
+</section>
+
+<a class="whatsapp" href="https://wa.me/27751607426" target="_blank"> watsapp  </a>
+
+<footer>
+
+BOULEMA Student Accommodation
+
+</footer>
+
+<script>
+
+/* MENU */
+
+function toggleMenu(){
+document.getElementById("menu").classList.toggle("active")
+}
+
+/* PAGE SWITCH */
+
+function showPage(page){
+
+document.querySelectorAll("section")
+.forEach(sec=>sec.classList.remove("active"))
+
+document.getElementById(page).classList.add("active")
+
+toggleMenu()
+
+}
+
+/* 3D FLOATING SHAPES */
+
+const scene = new THREE.Scene()
+
+const camera = new THREE.PerspectiveCamera(
+75,
+window.innerWidth/window.innerHeight,
+0.1,
+1000
+)
+
+const renderer = new THREE.WebGLRenderer({
+canvas:document.querySelector('#bg'),
+alpha:true
+})
+
+renderer.setSize(window.innerWidth,window.innerHeight)
+
+camera.position.z = 30
+
+const geometry = new THREE.IcosahedronGeometry(8,1)
+
+const material = new THREE.MeshBasicMaterial({
+color:0x6495ED,
+wireframe:true
+})
+
+const shape = new THREE.Mesh(geometry,material)
+
+scene.add(shape)
+
+function animate(){
+
+requestAnimationFrame(animate)
+
+shape.rotation.x +=0.003
+shape.rotation.y +=0.004
+
+renderer.render(scene,camera)
+
+}
+
+animate()
+
+</script>
+
+</body>
+</html>
